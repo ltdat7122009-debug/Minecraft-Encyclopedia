@@ -1,0 +1,275 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Minecraft Encyclopedia</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;700;800&family=Press+Start+2P&display=swap">
+<style>
+:root{--bg:#e9ece4;--panel:#fff;--ink:#1f2a1c;--mute:#566150;--line:#c5ccbb;--grass:#4c8c2b;--deep:#2b3029;--hi:#d8efc7;--bad:#b3261e;--neu:#a66a00;--good:#2f7d32;--sans:'Be Vietnam Pro',system-ui,sans-serif;--px:'Press Start 2P',monospace}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#171a16;--panel:#232822;--ink:#e8eee2;--mute:#a3ae9b;--line:#3a4236;--grass:#7bc65a;--deep:#0f120e;--hi:#2c4023;--bad:#ff8a80;--neu:#ffc266;--good:#8fdc92}}
+:root[data-theme="dark"]{--bg:#171a16;--panel:#232822;--ink:#e8eee2;--mute:#a3ae9b;--line:#3a4236;--grass:#7bc65a;--deep:#0f120e;--hi:#2c4023;--bad:#ff8a80;--neu:#ffc266;--good:#8fdc92}
+:root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+html{scroll-padding-top:70px}
+*,*::before,*::after{box-sizing:inherit}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 16px/1.65 var(--sans)}
+header.hero{background:var(--deep);color:#e8eee2;padding:44px 20px 0;border-bottom:8px solid var(--grass);background-image:linear-gradient(90deg,#0000 0 calc(100% - 1px),#ffffff08 0),linear-gradient(#0000 0 calc(100% - 1px),#ffffff08 0);background-size:32px 32px}
+.wrap{max-width:1000px;margin:0 auto}
+.logo{font:400 clamp(22px,5.5vw,44px)/1.2 var(--px);letter-spacing:1px;margin:0}
+.logo span{color:#7bc65a}
+.hero p{max-width:60ch;color:#b9c4b0;margin:14px 0 26px}
+nav{position:sticky;top:0;z-index:10;background:var(--deep);padding-top:env(safe-area-inset-top,0px)}
+nav .wrap{display:flex;gap:4px;overflow-x:auto;padding:8px 12px}
+nav button{flex:none;background:none;border:0;color:#b9c4b0;font:500 14px var(--sans);padding:9px 14px;cursor:pointer;border-bottom:3px solid transparent}
+nav button:hover{color:#fff}
+nav button[aria-selected=true]{color:#fff;border-bottom-color:#7bc65a;font-weight:700}
+button:focus-visible,input:focus-visible{outline:3px solid #7bc65a;outline-offset:2px}
+main{padding:28px 16px 60px}
+section{display:none}
+section.on{display:block}
+h2{font:800 clamp(24px,4vw,32px)/1.2 var(--sans);margin:0 0 6px}
+h3{font:700 19px/1.3 var(--sans);margin:28px 0 8px;color:var(--grass)}
+.lead{color:var(--mute);max-width:68ch;margin:0 0 20px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:14px}
+.card{background:var(--panel);border:2px solid var(--line);padding:14px 16px}
+.card h4{margin:0 0 4px;font-size:16px}
+.card p,.card ul{margin:0;font-size:14.5px;color:var(--mute)}
+.card ul{padding-left:18px}
+.tip{background:var(--hi);border-left:6px solid var(--grass);padding:12px 16px;margin:18px 0;font-size:15px}
+.tools{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 16px}
+input[type=search]{flex:1 1 220px;padding:10px 12px;font:inherit;border:2px solid var(--line);background:var(--panel);color:var(--ink)}
+.chip{padding:8px 14px;border:2px solid var(--line);background:var(--panel);color:var(--ink);font:500 14px var(--sans);cursor:pointer}
+.chip[aria-pressed=true]{background:var(--grass);border-color:var(--grass);color:#fff}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;background:var(--panel);font-size:14.5px}
+th,td{border:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top}
+th{background:var(--deep);color:#e8eee2;font-weight:700}
+.tag{display:inline-block;font-size:12.5px;font-weight:700;padding:1px 8px;border:2px solid currentColor}
+.t-good{color:var(--good)}.t-neu{color:var(--neu)}.t-bad{color:var(--bad)}
+.empty{padding:20px;color:var(--mute)}
+footer{text-align:center;color:var(--mute);font-size:13px;padding:0 16px 30px}
+.theme{float:right;margin:-34px 0 0}
+.theme button{background:#ffffff18;color:#e8eee2;border:0;padding:6px 10px;cursor:pointer;font:500 13px var(--sans)}
+@media (prefers-reduced-motion:no-preference){section.on{animation:in .25s ease-out}@keyframes in{from{opacity:.4}to{opacity:1}}}
+.rc{display:flex;gap:12px;align-items:flex-start}.rg{display:grid;grid-template-columns:repeat(3,22px);gap:2px;padding:4px;background:#8b8b8b;border:2px solid #555;flex:none}.rg i{width:22px;height:22px;background:#c6c6c6;border:1px solid #6e6e6e;display:block}.rg i[data-k]{border-color:#00000055}.leg{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:13px;color:var(--mute);margin:12px 0}.leg span{display:inline-flex;align-items:center;gap:5px}.leg i{width:14px;height:14px;border:1px solid #00000055;display:inline-block}.mc{display:flex;gap:12px;align-items:center}.mc svg{width:64px;height:64px;flex:none;image-rendering:pixelated;background:var(--hi);border:2px solid var(--line)}.note{font-size:13px;color:var(--mute);margin:-8px 0 16px}.rc{flex-direction:column;gap:8px}.cu{display:flex;align-items:center;gap:8px;background:#c6c6c6;border:3px solid;border-color:#fff #555 #555 #fff;padding:8px;width:max-content;max-width:100%}.cg{display:grid;grid-template-columns:repeat(3,36px)}.sl{width:36px;height:36px;display:block;position:relative;background:#8b8b8b center/28px 28px no-repeat;border:2px solid;border-color:#373737 #fff #fff #373737;image-rendering:pixelated}.sl.rs{width:44px;height:44px;background-size:34px 34px}.sl b{position:absolute;right:1px;bottom:-2px;color:#fff;font:700 13px var(--px);text-shadow:1px 1px 0 #3f3f3f}.cu svg{width:30px;height:22px;flex:none}.note,.leg,[hidden]{display:none!important}</style>
+</head>
+<body>
+<header class="hero"><div class="wrap">
+<div class="theme"><button id="theme" type="button">Light / dark</button></div>
+<h1 class="logo">MINE<span>CRAFT</span></h1>
+<p>An encyclopedia of survival, mechanics, crafting recipes, achievements, play styles, mobs and PvP. Numbers follow modern Java Edition; Bedrock may differ slightly.</p>
+</div></header>
+<nav><div class="wrap" role="tablist" id="tabs"></div></nav>
+<main><div class="wrap">
+
+<section id="survival">
+<h2>Survival</h2><p class="lead">The first night is the biggest test. Follow this order and you will get through it.</p>
+<div class="grid">
+<div class="card"><h4>Day 1: Wood and tools</h4><ul><li>Punch trees, craft a crafting table, then a wooden axe and pickaxe</li><li>Upgrade to stone tools as soon as you have cobblestone</li><li>Collect seeds, apples and animal meat</li></ul></div>
+<div class="card"><h4>Day 1: Shelter</h4><ul><li>Dig into a hillside and seal the entrance with blocks</li><li>Build a furnace to cook meat and smelt ore</li><li>Craft a bed (3 wool + 3 planks) to skip the night and set your spawn</li></ul></div>
+<div class="card"><h4>First week</h4><ul><li>Mine down to Y = -58 to -54 for diamonds</li><li>Make iron gear: sword, armor, bucket, shield</li><li>Start a wheat farm and pen cows and sheep</li></ul></div>
+<div class="card"><h4>Food</h4><p>The hunger bar holds 20 points. Sprinting, fighting and regenerating all drain it. Cooked beef, bread and golden carrots are reliable. Avoid raw chicken, pufferfish and spider eyes.</p></div>
+<div class="card"><h4>Light</h4><p>Hostile mobs spawn at light level 0 (1.18+). Torches about 6 blocks apart keep an area safe. In caves, torches are your best friend.</p></div>
+<div class="card"><h4>Deadly dangers</h4><ul><li>Lava: always carry a water bucket</li><li>Falls of more than 3 blocks hurt</li><li>Never dig straight down or straight up</li><li>Creepers near your base</li></ul></div>
+</div>
+<div class="tip">Tip: When you die, your items drop and vanish after 5 minutes. Note your coordinates (F3 on Java) and run back fast.</div>
+</section>
+
+<section id="mechanics">
+<h2>Game mechanics</h2><p class="lead">The core systems everything else builds on.</p>
+<div class="grid">
+<div class="card"><h4>Day and night cycle</h4><p>One day lasts 20 real minutes: 10 of daylight, 1.5 of dusk, 7 of night, 1.5 of dawn. Sleeping in a bed skips the night.</p></div>
+<div class="card"><h4>Experience (XP)</h4><p>Gained from mining, killing mobs, smelting and breeding. Spent on enchanting and repairing at an anvil. Level 30 is the top tier at an enchanting table.</p></div>
+<div class="card"><h4>Enchanting</h4><p>An enchanting table (4 obsidian, 2 diamonds, 1 book) needs surrounding bookshelves to unlock high tiers. Anvils combine books and repair gear.</p></div>
+<div class="card"><h4>Redstone</h4><p>Redstone dust carries a signal up to 15 blocks. Repeaters extend it, comparators measure items, pistons push blocks. Used for auto-doors, farms and even computers.</p></div>
+<div class="card"><h4>Farming</h4><p>Wheat, carrots, potatoes and beetroot need tilled soil with water within 4 blocks. Bone meal speeds growth. Crops only grow in loaded chunks.</p></div>
+<div class="card"><h4>Breeding</h4><p>Feed two animals of the same kind to get a baby: wheat for cows and sheep, carrots for pigs, seeds for chickens, bones for wolves.</p></div>
+<div class="card"><h4>Respawn points</h4><p>A bed or respawn anchor sets your respawn point. If it is destroyed, you return to the world spawn.</p></div>
+<div class="card"><h4>Difficulty</h4><p>Peaceful (no hostile mobs), Easy, Normal, Hard. On Hard, hunger can kill you and zombies can break wooden doors.</p></div>
+<div class="card"><h4>Dimensions</h4><p><b>Overworld</b>: the main world. <b>Nether</b>: lava, fire mobs, fast travel (1 Nether block = 8 Overworld blocks). <b>The End</b>: home of the Ender Dragon.</p></div>
+</div>
+<h3>Material tiers</h3>
+<div class="scroll"><table><tr><th>Material</th><th>Can mine</th><th>Notes</th></tr>
+<tr><td>Wood</td><td>Stone, coal</td><td>Early-game stopgap</td></tr>
+<tr><td>Stone</td><td>Iron, lapis</td><td>Easiest to get</td></tr>
+<tr><td>Iron</td><td>Diamond, gold, redstone</td><td>Good enough for normal fights</td></tr>
+<tr><td>Diamond</td><td>Obsidian, ancient debris</td><td>Balanced durability and power</td></tr>
+<tr><td>Netherite</td><td>Everything</td><td>Fire-proof, does not burn in lava</td></tr></table></div>
+</section>
+
+<section id="recipes">
+<h2>Crafting recipes</h2><p class="lead">Type an item or ingredient to filter. Grids are described row by row, top to bottom.</p>
+<div class="tools"><input type="search" id="rq" placeholder="Search: bed, sword, planks..." aria-label="Search recipes"></div>
+<div class="scroll"><table><thead><tr><th>Item</th><th>Ingredients</th><th>Layout</th></tr></thead><tbody id="rbody"></tbody></table></div>
+<div class="leg" id="leg"></div>
+<div class="tip">Tip: The in-game recipe book unlocks recipes as you pick up ingredients, and clicking a recipe fills the grid for you.</div>
+</section>
+
+<section id="achievements">
+<h2>Achievements</h2><p class="lead">The full Java Edition list of Advancements, grouped by the five in-game tabs, with the XP some of them reward. Bedrock Edition uses a different system called Achievements.</p>
+<div class="grid" id="adv" hidden></div><div class="tools"><input type="search" id="aq" placeholder="Search: diamond, villager, Nether..." aria-label="Search achievements"></div><div id="alist"></div>
+</section>
+
+<section id="styles">
+<h2>Play styles</h2><p class="lead">Minecraft has no single way to play. Pick what suits you.</p>
+<h3>In-game modes</h3>
+<div class="grid">
+<div class="card"><h4>Survival</h4><p>Health, hunger and resource gathering. The standard mode.</p></div>
+<div class="card"><h4>Creative</h4><p>Free flight, unlimited items, no damage. Made for building.</p></div>
+<div class="card"><h4>Adventure</h4><p>You cannot break blocks without the right tool. Common in custom maps.</p></div>
+<div class="card"><h4>Spectator</h4><p>Fly through blocks without interacting. Used to watch others play.</p></div>
+<div class="card"><h4>Hardcore</h4><p>The hardest setting. One life: when you die, the world is deleted or locked to spectating.</p></div>
+</div>
+<h3>Popular ways to play</h3>
+<div class="grid">
+<div class="card"><h4>Speedrunning</h4><p>Beat the Ender Dragon as fast as possible, often in under 15 minutes at the top level.</p></div>
+<div class="card"><h4>Building</h4><p>Castles, cities, pixel art. Usually Creative mode, often with tools like WorldEdit.</p></div>
+<div class="card"><h4>Technical redstone</h4><p>Build machines, automatic farms and in-game computers.</p></div>
+<div class="card"><h4>Skyblock / One Block</h4><p>Start on a tiny island or a single block and expand from almost nothing.</p></div>
+<div class="card"><h4>Server minigames</h4><p>Bed Wars, Sky Wars, Hunger Games, UHC. Player versus player competition.</p></div>
+<div class="card"><h4>Mods and modpacks</h4><p>Add machinery, magic and tech progression, or turn the game into an RPG.</p></div>
+<div class="card"><h4>Challenges</h4><p>No mining, no tree chopping, 100-day hardcore, eating only one food.</p></div>
+<div class="card"><h4>Playing with friends</h4><p>Realms, LAN or a private server. Split the work: miner, farmer, builder.</p></div>
+</div>
+</section>
+
+<section id="mobs">
+<h2>Mobs</h2><p class="lead">Three groups by behavior: passive (never attack), neutral (fight only if provoked), hostile (attack on sight).</p>
+<div class="tools" id="mf"></div>
+<p class="note">Faces are original pixel drawings made to echo each mob's look. They are not official artwork.</p>
+<div class="grid" id="mobgrid"></div>
+</section>
+
+<section id="pvp">
+<h2>PvP mechanics</h2><p class="lead">Based on Java 1.9 and later, where attacks have a cooldown. Version 1.8 and Bedrock combat differ.</p>
+<h3>Weapon damage (Java, fully charged hit)</h3>
+<div class="scroll"><table><tr><th>Material</th><th>Sword</th><th>Axe</th><th>Speed</th></tr>
+<tr><td>Wood / Gold</td><td>4</td><td>7</td><td rowspan="5">Sword: 1.6 hits/sec<br>Axe: slower (0.8 to 1.1 hits/sec)</td></tr>
+<tr><td>Stone</td><td>5</td><td>9</td></tr>
+<tr><td>Iron</td><td>6</td><td>9</td></tr>
+<tr><td>Diamond</td><td>7</td><td>9</td></tr>
+<tr><td>Netherite</td><td>8</td><td>10</td></tr></table></div>
+<p class="lead" style="margin-top:8px">Each damage point is half a heart. Players have 20 health (10 hearts).</p>
+<h3>Combat techniques</h3>
+<div class="grid">
+<div class="card"><h4>Attack cooldown</h4><p>Wait for the cooldown bar to fill before swinging for full damage. Swinging early cuts damage sharply.</p></div>
+<div class="card"><h4>Critical hits</h4><p>Hitting while falling (and not sprinting) adds 50% damage. Jumping and striking on the way down is the usual method.</p></div>
+<div class="card"><h4>Sweep attack</h4><p>A fully charged sword hit damages nearby enemies lightly. Useful when surrounded.</p></div>
+<div class="card"><h4>Knockback and sprinting</h4><p>Hitting while sprinting knocks enemies back farther. W-tapping means releasing forward and pressing it again to reset sprint on every hit.</p></div>
+<div class="card"><h4>Shields</h4><p>Block all damage from the front. Axes can disable a shield for a few seconds, which is why axes are strong in PvP.</p></div>
+<div class="card"><h4>Bows and crossbows</h4><p>Bows need a full draw for high damage. Crossbows load ahead of time, fire instantly and can pierce several targets with enchantments.</p></div>
+<div class="card"><h4>Armor and enchantments</h4><p>Full Netherite gives 20 armor points. Popular enchants: Protection, Sharpness, Thorns, Unbreaking, Mending.</p></div>
+<div class="card"><h4>Healing items</h4><p>Golden apples restore health and add absorption hearts. Healing, Swiftness and Strength potions are common in advanced PvP.</p></div>
+<div class="card"><h4>Ender pearls and totems</h4><p>Ender pearls teleport you to escape or close in. A Totem of Undying in your off-hand saves you from one death.</p></div>
+<div class="card"><h4>End crystals</h4><p>They explode for huge damage. An advanced tactic that many servers limit or ban.</p></div>
+<div class="card"><h4>Terrain and traps</h4><p>Cobwebs, lava, water and pillars control movement. High ground is always an advantage.</p></div>
+<div class="card"><h4>Basic strategy</h4><ul><li>Keep your distance and time your hits</li><li>Only strike with a full cooldown</li><li>Carry healing food, a shield and a water bucket</li><li>Keep moving; strafe side to side</li></ul></div>
+</div>
+<div class="tip">Only do PvP where everyone has agreed: servers with clear rules, private arenas or friends. Attacking players who do not want to fight breaks many server rules.</div>
+</section>
+
+</div></main>
+<footer>A fan-made reference, not affiliated with Mojang or Microsoft. Figures may change with updates.</footer>
+
+<script>
+const TABS=[['survival','Survival'],['mechanics','Mechanics'],['recipes','Recipes'],['achievements','Achievements'],['styles','Play styles'],['mobs','Mobs'],['pvp','PvP']];
+const R=[
+['Crafting table','4 planks','2×2, all slots'],['Sticks','2 planks','Vertical: one plank above another'],['Torch','1 coal + 1 stick','Coal on top, stick below'],['Furnace','8 cobblestone','Ring, center empty'],['Chest','8 planks','Ring, center empty'],['Bed','3 wool + 3 planks','Top row 3 wool, middle row 3 planks'],['Wooden door','6 planks','2 columns × 3 rows'],['Ladder','7 sticks','H shape'],['Bucket','3 iron ingots','V shape'],['Shield','1 iron ingot + 6 planks','Planks around, iron at bottom center'],
+['Hoe','2 material + 2 sticks','2 material across the top, sticks down'],['Pickaxe','3 material + 2 sticks','3 material on top, 2 sticks down the middle'],['Axe','3 material + 2 sticks','2 material top-left, 1 middle-left, sticks below'],['Shovel','1 material + 2 sticks','Material on top, 2 sticks below'],['Sword','2 material + 1 stick','2 material stacked, stick below'],
+['Helmet','5 material','Upside-down U'],['Chestplate','8 material','H shape with top-middle empty'],['Leggings','7 material','Wide H shape'],['Boots','4 material','2 columns, middle empty'],
+['Bow','3 sticks + 3 string','Sticks on the left, string on the right'],['Arrow','1 flint + 1 stick + 1 feather','Vertical, flint on top'],['Crossbow','3 sticks + 2 string + 1 iron + 1 tripwire hook','Complex, see recipe book'],
+['Enchanting table','4 obsidian + 2 diamonds + 1 book','Obsidian at bottom, diamonds in the middle'],['Anvil','3 iron blocks + 4 iron ingots','3 blocks on top, ingots in the middle and bottom'],['Smithing table','2 planks + 4 iron ingots','Planks on top, iron below'],
+['Golden apple','1 apple + 8 gold ingots','Apple in center, gold around'],['Bread','3 wheat','One horizontal row'],['Cake','3 milk + 2 sugar + 1 egg + 3 wheat','Milk top, sugar/egg/sugar middle, wheat bottom'],
+['Boat','5 planks','U shape'],['Rail','6 iron ingots + 1 stick','Iron on both sides, stick in the middle'],['Minecart','5 iron ingots','U shape'],['Piston','3 planks + 4 cobblestone + 1 iron + 1 redstone','Complex'],['Repeater','2 redstone torches + 1 redstone + 3 stone','Complex'],['Brewing base','Water bottle + Nether wart','Use a brewing stand']];
+function renderR(q){const b=document.getElementById('rbody');q=q.trim().toLowerCase();
+const f=R.filter(r=>r.join(' ').toLowerCase().includes(q));
+b.innerHTML=f.length?f.map(r=>'<tr><td><b>'+r[0]+'</b></td><td>'+r[1]+'</td><td>'+r[2]+'</td></tr>').join(''):'<tr><td colspan="3" class="empty">No match. Try a shorter keyword.</td></tr>'}
+renderR('');document.getElementById('rq').addEventListener('input',e=>renderR(e.target.value));
+
+const ADV=[
+['Minecraft (main tab)',['Get a crafting table','Get cobblestone and make a pickaxe','Smelt an iron ingot','Suit up with iron armor','Acquire diamonds','Enter the Nether']],
+['Nether',['Use a Nether portal','Find a Nether fortress','Kill a Wither Skeleton for its skull','Survive in full Netherite','Kill the Wither']],
+['The End',['Enter The End','Kill the Ender Dragon','Find an End city','Get Elytra wings']],
+['Adventure',['Find a village and villagers','Kill a hostile mob','Make a long-range bow shot','Find an Ancient City','Obtain a Totem of Undying']],
+['Husbandry',['Plant a seed','Breed animals','Go fishing','Tame a wolf or cat','Eat every kind of food']]];
+document.getElementById('adv').innerHTML=ADV.map(a=>'<div class="card"><h4>'+a[0]+'</h4><ul>'+a[1].map(x=>'<li>'+x+'</li>').join('')+'</ul></div>').join('');
+
+const M=[
+['Cow','good','Gives milk, leather, beef'],['Sheep','good','Gives wool and mutton; can be dyed'],['Pig','good','Gives pork; ridable with a saddle'],['Chicken','good','Lays eggs; drops meat and feathers'],['Horse','good','Tame it to ride'],['Villager','good','Trade for emeralds'],['Turtle','good','Lays eggs on sandy beaches'],['Cat','good','Scares away Creepers and Phantoms'],['Bat','good','Lives in caves'],['Frog','good','Eats small slimes, drops froglights'],['Camel','good','Can carry two riders'],['Allay','good','Picks up items for you'],
+['Wolf','neu','Attacks if provoked; tame into a dog'],['Enderman','neu','Attacks if you look at its eyes; teleports'],['Bee','neu','Stings if its hive is disturbed; pollinates'],['Zombified Piglin','neu','Neutral in the Nether, attacks as a group'],['Iron Golem','neu','Protects villages, attacks hostile mobs'],['Polar Bear','neu','Dangerous with cubs nearby'],['Llama','neu','Spits when angry'],['Dolphin','neu','Leads you to treasure'],['Panda','neu','Has different personalities'],['Piglin','neu','Trades for gold; attacks if you wear no gold armor'],
+['Zombie','bad','Chases you; breaks wooden doors on Hard'],['Skeleton','bad','Shoots arrows; burns in daylight'],['Creeper','bad','Sneaks up and explodes'],['Spider','bad','Climbs walls; neutral in daylight'],['Witch','bad','Throws harmful potions'],['Phantom','bad','Appears if you skip sleep; attacks from the air'],['Drowned','bad','Underwater zombie, may carry a trident'],['Pillager','bad','Uses a crossbow; leads raids'],['Blaze','bad','Shoots fireballs in Nether fortresses'],['Ghast','bad','Fires explosive fireballs; flies in the Nether'],['Wither Skeleton','bad','Inflicts the Wither effect'],['Piglin Brute','bad','Always attacks, even if you wear gold'],['Hoglin','bad','Hard-hitting Nether beast'],['Warden','bad','Senses sound, very strong; lives in Ancient Cities'],['Ender Dragon','bad','Final boss of The End, 200 health'],['Wither','bad','Boss you summon yourself, 300 health']];
+const L={good:['Passive','t-good'],neu:['Neutral','t-neu'],bad:['Hostile','t-bad']};
+let cur='all';
+function renderM(){document.getElementById('mobgrid').innerHTML=M.filter(m=>cur=='all'||m[1]==cur).map(m=>'<div class="card"><h4>'+m[0]+' <span class="tag '+L[m[1]][1]+'">'+L[m[1]][0]+'</span></h4><p>'+m[2]+'</p></div>').join('')}
+const mf=document.getElementById('mf');
+[['all','All'],['good','Passive'],['neu','Neutral'],['bad','Hostile']].forEach(([k,t])=>{const b=document.createElement('button');b.type='button';b.className='chip';b.textContent=t;b.setAttribute('aria-pressed',k=='all');b.onclick=()=>{cur=k;[...mf.children].forEach(c=>c.setAttribute('aria-pressed',c==b));renderM()};mf.appendChild(b)});
+renderM();
+
+const tabs=document.getElementById('tabs');
+TABS.forEach(([id,t])=>{const b=document.createElement('button');b.type='button';b.role='tab';b.textContent=t;b.dataset.id=id;b.onclick=()=>{location.hash=id};tabs.appendChild(b)});
+function show(){let id=location.hash.slice(1);if(!TABS.some(t=>t[0]==id))id='survival';
+document.querySelectorAll('section').forEach(s=>s.classList.toggle('on',s.id==id));
+[...tabs.children].forEach(b=>{const on=b.dataset.id==id;b.setAttribute('aria-selected',on);if(on)b.scrollIntoView({inline:'center',block:'nearest'})});window.scrollTo(0,0)}
+addEventListener('hashchange',show);show();
+
+document.getElementById('theme').onclick=()=>{const r=document.documentElement;const dark=r.dataset.theme?r.dataset.theme=='dark':matchMedia('(prefers-color-scheme:dark)').matches;r.dataset.theme=dark?'light':'dark'};
+const IC={P:['#b8945a','Planks'],S:['#8a6a3a','Stick'],C:['#8b8b8b','Cobblestone'],I:['#e0e0e0','Iron ingot'],X:['#b5b5b5','Iron block'],D:['#4de0d0','Diamond'],G:['#f0c030','Gold ingot'],W:['#d44a4a','Wool'],K:['#2a2a2a','Coal'],O:['#2d1b4e','Obsidian'],R:['#c0201a','Redstone'],Z:['#e04030','Redstone torch'],F:['#555','Flint'],N:['#f4f4f4','String'],B:['#8a4b2a','Book'],H:['#d9b44a','Wheat'],J:['#9aa','Tripwire hook'],Y:['#ddd','Feather'],M:['#6fa8dc','Any tool/armor material'],A:['#d83a2a','Apple'],U:['#fff','Milk'],Q:['#f7f7f0','Sugar'],E:['#e9d9b0','Egg'],T:['#a5a5a5','Stone'],V:['#6aa8ff','Water bottle'],L:['#a02040','Nether wart']};
+const G={'Crafting table':'PP.PP....','Sticks':'.P..P....','Torch':'.K..S....','Furnace':'CCCC.CCCC','Chest':'PPPP.PPPP','Bed':'WWWPPP...','Wooden door':'PPPPPPPP.'.slice(0,0)+'PP.PP.PP.','Ladder':'S.SSSSS.S','Bucket':'I.I.I....','Shield':'PIPPPP.P.','Hoe':'MM..S..S.','Pickaxe':'MMM.S..S.','Axe':'MMMS..S..'.slice(0,0)+'MM.MS..S.','Shovel':'.M..S..S.','Sword':'.M..M..S.','Helmet':'MMMM.M...','Chestplate':'M.MMMMMMM','Leggings':'MMMM.MM.M','Boots':'M.MM.M...','Bow':'.STS.N.SN'.slice(0,0)+'.SNS.N.SN','Arrow':'.F..S..Y.','Crossbow':'SIS'+'NJN'+'.S.','Enchanting table':'.B.DODOOO','Anvil':'XXX.I.III','Smithing table':'II.PP.PP.','Golden apple':'GGGGAGGGG','Bread':'HHH......','Cake':'UUUQEQHHH','Boat':'P.PPPP...','Rail':'I.IISII.I','Minecart':'I.IIII...','Piston':'PPPCICCRC','Repeater':'...ZRZTTT','Brewing base':'V..L.....'};
+G['Bed']='WWWPPP...';
+function grid(n){const g=G[n];if(!g)return'';return '<div class="rg" role="img" aria-label="'+n+' recipe layout">'+[...g].map(c=>c=='.'?'<i></i>':'<i data-k="'+c+'" style="background:'+IC[c][0]+'" title="'+IC[c][1]+'"></i>').join('')+'</div>'}
+function renderR(q){const b=document.getElementById('rbody');q=q.trim().toLowerCase();const f=R.filter(r=>r.join(' ').toLowerCase().includes(q));
+b.innerHTML=f.length?f.map(r=>'<tr><td><div class="rc">'+grid(r[0])+'<b>'+r[0]+'</b></div></td><td>'+r[1]+'</td><td>'+r[2]+'</td></tr>').join(''):'<tr><td colspan="3" class="empty">No match. Try a shorter keyword.</td></tr>'}
+document.getElementById('leg').innerHTML=Object.values(IC).map(v=>'<span><i style="background:'+v[0]+'"></i>'+v[1]+'</span>').join('');
+renderR('');
+const SH={quad:['b......b','bbbbbbbb','bebbbbeb','bbbaabbb','.bbbbbb.','.bbbbbb.','.b.bb.b.','.b....b.'],biped:['..bbbb..','.bbbbbb.','.bebbeb.','.bbbbbb.','aabbbbaa','a.bbbb.a','..a..a..','..a..a..'],bird:['...bb...','..bbbb..','..bebb..','..bbaa..','.bbbbbb.','abbbbbba','..bbbb..','..a..a..'],flyer:['b......b','bb.bb.bb','bbbbbbbb','bbebbebb','.bbbbbb.','..bbbb..','...aa...','........'],column:['bbbbbbbb','bebbbbeb','bbbaabbb','bbaaaabb','..bbbb..','..bbbb..','.bb..bb.','.bb..bb.']};
+const MI={Cow:['quad','#5a3d2b','#eeeeee'],Sheep:['quad','#eeeeee','#c9a98b'],Pig:['quad','#f2a6a0','#d77f7a'],Chicken:['bird','#f4f4f4','#e8a020'],Horse:['quad','#8a5a2b','#3a2a1a'],Villager:['biped','#8a6a4a','#4b8b3b'],Turtle:['quad','#4f9a3f','#d9c88a'],Cat:['quad','#c28b3d','#333333'],Bat:['flyer','#3a2f2a','#6a5a4a'],Frog:['quad','#6a8f3a','#d9a03a'],Camel:['quad','#d9b46a','#a8803a'],Allay:['flyer','#6ec3ff','#bfe9ff'],Wolf:['quad','#bfbfbf','#777777'],Enderman:['biped','#1a1020','#a040e0'],Bee:['flyer','#e8b820','#222222'],'Zombified Piglin':['biped','#d98a8a','#6a8f3a'],'Iron Golem':['biped','#cfcfcf','#5a8a4a'],'Polar Bear':['quad','#f2f2f2','#bbbbbb'],Llama:['quad','#e8dcc0','#a04040'],Dolphin:['flyer','#7a9ab0','#cfe0ea'],Panda:['quad','#f2f2f2','#222222'],Piglin:['biped','#e8a090','#c8a030'],Zombie:['biped','#4a8a4a','#2f4f8f'],Skeleton:['biped','#e8e8e8','#999999'],Creeper:['column','#4fa04f','#2a5a2a'],Spider:['flyer','#3a2a2a','#a02020'],Witch:['biped','#4a8a4a','#5a2a7a'],Phantom:['flyer','#3a4a8a','#7ad07a'],Drowned:['biped','#3a8a8a','#2a5a7a'],Pillager:['biped','#8a8a8a','#5a5a5a'],Blaze:['column','#f0b020','#a05010'],Ghast:['column','#f0f0f0','#bbbbbb'],'Wither Skeleton':['biped','#3a3a3a','#888888'],'Piglin Brute':['biped','#c87060','#b09030'],Hoglin:['quad','#b07050','#f0e0c0'],Warden:['column','#1a3a4a','#4ad0c0'],'Ender Dragon':['flyer','#222222','#a040e0'],Wither:['column','#2a2a2a','#c0c0c0']};
+function icon(n){const m=MI[n];if(!m)return'';const col={b:m[1],a:m[2],e:'#111'};let r='';SH[m[0]].forEach((row,y)=>[...row].forEach((c,x)=>{if(c!='.')r+='<rect x="'+x+'" y="'+y+'" width="1" height="1" fill="'+col[c]+'"/>'}));return '<svg viewBox="0 0 8 8" shape-rendering="crispEdges" role="img" aria-label="'+n+' icon">'+r+'</svg>'}
+function renderM(){document.getElementById('mobgrid').innerHTML=M.filter(m=>cur=='all'||m[1]==cur).map(m=>'<div class="card"><div class="mc">'+icon(m[0])+'<div><h4>'+m[0]+' <span class="tag '+L[m[1]][1]+'">'+L[m[1]][0]+'</span></h4><p>'+m[2]+'</p></div></div></div>').join('')}
+var TC={},RES={'Crafting table':['#a0703a',1],'Sticks':['#8a6a3a',4],'Torch':['#e8a030',4],'Furnace':['#7a7a7a',1],'Chest':['#9a6a2a',1],'Bed':['#c03030',1],'Wooden door':['#b8945a',3],'Ladder':['#8a6a3a',3],'Bucket':['#c8c8c8',1],'Shield':['#9a7a4a',1],'Hoe':['#6fa8dc',1],'Pickaxe':['#6fa8dc',1],'Axe':['#6fa8dc',1],'Shovel':['#6fa8dc',1],'Sword':['#6fa8dc',1],'Helmet':['#6fa8dc',1],'Chestplate':['#6fa8dc',1],'Leggings':['#6fa8dc',1],'Boots':['#6fa8dc',1],'Bow':['#9a7a4a',1],'Arrow':['#bbb',4],'Crossbow':['#7a6a5a',1],'Enchanting table':['#6a2a5a',1],'Anvil':['#4a4a4a',1],'Smithing table':['#5a4a3a',1],'Golden apple':['#f0c030',1],'Bread':['#c8923a',1],'Cake':['#f2e6d0',1],'Boat':['#b8945a',1],'Rail':['#9a9a9a',16],'Minecart':['#9a9a9a',1],'Piston':['#a08050',1],'Repeater':['#b0b0b0',1],'Brewing base':['#6aa8ff',1]};
+function tex(c){if(TC[c])return TC[c];var n=parseInt(c.slice(1),16),s=n%977+7,r='';for(var y=0;y<8;y++)for(var x=0;x<8;x++){s=(s*1103515245+12345)&0x7fffffff;var d=Math.round(((s>>8)%5-2)*14),q=[n>>16,(n>>8)&255,n&255].map(function(v){return Math.max(0,Math.min(255,v+d))});r+='<rect x="'+x+'" y="'+y+'" width="1" height="1" fill="rgb('+q+')"/>'}return TC[c]='url("data:image/svg+xml,'+encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 8 8" shape-rendering="crispEdges">'+r+'</svg>')+'")'}
+function grid(n){var g=G[n],o=RES[n];if(!g||!o)return'';return '<div class="cu" role="img" aria-label="'+n+' crafting layout"><div class="cg">'+[].map.call(g,function(c){return c=='.'?'<i class="sl"></i>':'<i class="sl" title="'+IC[c][1]+'" style="background-image:'+tex(IC[c][0])+'"></i>'}).join('')+'</div><svg viewBox="0 0 30 22"><path d="M0 8h18V0l12 11-12 11V14H0z" fill="#777"/></svg><i class="sl rs" title="'+n+'" style="background-image:'+tex(o[0])+'">'+(o[1]>1?'<b>'+o[1]+'</b>':'')+'</i></div>'}
+var FC={Cow:['#5a3d2b','#3f2a1c','#ddd','snout','#d8b9a0'],Sheep:['#eeeeee','#d6d6d6','#ddd','face','#c9a98b'],Pig:['#f2a6a0','#e08f89','#ddd','snout','#d77f7a'],Chicken:['#f4f4f4','#e0e0e0','#ddd','beak','#e8a020'],Horse:['#8a5a2b','#734a22','#ddd','snout','#5a3a1a'],Villager:['#c89a76','#b08560','#2a8a3a','nose','#a67a58'],Turtle:['#4f9a3f','#3f7f33','#ddd','mouth','#2a5a22'],Cat:['#c28b3d','#a8742c','#7acb55','ears','#333'],Bat:['#3a2f2a','#2a211d','#e8d040','ears','#1a1410'],Frog:['#6a8f3a','#58792e','#d9c040','mouth','#2a3a14'],Camel:['#d9b46a','#c29c54','#ddd','snout','#a8803a'],Allay:['#6ec3ff','#5ab0ee','#fff','face','#bfe9ff'],Wolf:['#bfbfbf','#a8a8a8','#ddd','snout','#777'],Enderman:['#1a1020','#120a18','#e060ff','mouth','#000'],Bee:['#e8b820','#d4a418','#4aa8e8','bands','#2a2a2a'],'Zombified Piglin':['#d98a8a','#c47474','#ddd','snout','#b86666'],'Iron Golem':['#cfcfcf','#b8b8b8','#c03030','nose','#8a6a50'],'Polar Bear':['#f2f2f2','#dcdcdc','#ddd','snout','#cfcfcf'],Llama:['#e8dcc0','#d4c6a6','#ddd','ears','#a04040'],Dolphin:['#7a9ab0','#678599','#ddd','snout','#cfe0ea'],Panda:['#f2f2f2','#e0e0e0','#fff','patch','#222'],Piglin:['#e8a090','#d48c7c','#ddd','snout','#c8785c'],Zombie:['#4a8a4a','#3d763d','#2a2a8a','mouth','#2a4a2a'],Skeleton:['#e8e8e8','#d0d0d0','#222','mouth','#444'],Creeper:['#4fa04f','#3f8a3f','#111','creeper','#111'],Spider:['#3a2a2a','#2a1c1c','#e02020','mouth','#111'],Witch:['#c89a76','#b08560','#ddd','hat','#5a2a7a'],Phantom:['#3a4a8a','#2e3c74','#7ad07a','mouth','#1a2250'],Drowned:['#3a8a8a','#2f7676','#6ad0d0','mouth','#1f4a4a'],Pillager:['#8a8a8a','#757575','#ddd','hat','#4a4a4a'],Blaze:['#f0b020','#d89a14','#ddd','mouth','#a05010'],Ghast:['#f0f0f0','#dcdcdc','#ddd','mouth','#d88888'],'Wither Skeleton':['#3a3a3a','#2a2a2a','#aaa','mouth','#111'],'Piglin Brute':['#c87060','#b25c4c','#ddd','snout','#a8483a'],Hoglin:['#b07050','#9a5e40','#ddd','snout','#f0e0c0'],Warden:['#1a3a4a','#12303c','#4ad0c0','mouth','#0d2530'],'Ender Dragon':['#222','#161616','#e060ff','snout','#111'],Wither:['#2a2a2a','#1e1e1e','#ddd','mouth','#111']};
+function icon(n){var f=FC[n];if(!f)return'';var s=0,i,x,y,p=[];for(i=0;i<n.length;i++)s=(s*31+n.charCodeAt(i))&0xffff;for(y=0;y<8;y++){p[y]=[];for(x=0;x<8;x++){s=(s*1103515245+12345)&0x7fffffff;p[y][x]=(s>>10)%100<35?f[1]:f[0]}}
+var F=f[4],D='#111',st=function(a,b,c){p[b][a]=c},ft=f[3];
+if(ft=='face')for(y=2;y<8;y++)for(x=2;x<6;x++)st(x,y,F);
+if(ft=='snout'){for(y=5;y<8;y++)for(x=2;x<6;x++)st(x,y,F);st(3,5,D);st(4,5,D)}
+if(ft=='beak'){for(y=4;y<6;y++)for(x=3;x<5;x++)st(x,y,F)}
+if(ft=='nose')for(y=4;y<7;y++){st(3,y,F);st(4,y,F)}
+if(ft=='mouth')for(x=2;x<6;x++)st(x,6,F);
+if(ft=='ears'){st(0,0,F);st(1,0,F);st(6,0,F);st(7,0,F);st(0,1,F);st(7,1,F)}
+if(ft=='hat')for(y=0;y<2;y++)for(x=0;x<8;x++)st(x,y,F);
+if(ft=='bands')for(x=0;x<8;x++){st(x,1,F);st(x,6,F)}
+if(ft=='patch'){for(y=2;y<5;y++){st(0,y,F);st(1,y,F);st(2,y,F);st(5,y,F);st(6,y,F);st(7,y,F)}}
+var e=f[2];for(y=3;y<5;y++){st(1,y,e);st(2,y,D);st(5,y,D);st(6,y,e)}
+if(ft=='creeper'){for(y=2;y<4;y++)for(x=1;x<7;x++)if(x<3||x>4)st(x,y,D);[[3,4],[4,4],[2,5],[3,5],[4,5],[5,5],[2,6],[5,6]].forEach(function(q){st(q[0],q[1],D)})}
+var r='';for(y=0;y<8;y++)for(x=0;x<8;x++)r+='<rect x="'+x+'" y="'+y+'" width="1" height="1" fill="'+p[y][x]+'"/>';return '<svg viewBox="0 0 8 8" shape-rendering="crispEdges" role="img" aria-label="'+n+' face">'+r+'</svg>'}
+function renderR(q){if(typeof RES==='undefined')return;var b=document.getElementById('rbody');q=q.trim().toLowerCase();var f=R.filter(function(r){return r.join(' ').toLowerCase().includes(q)});b.innerHTML=f.length?f.map(function(r){return '<tr><td><b>'+r[0]+'</b></td><td>'+r[1]+'</td><td>'+r[2]+'</td></tr>'}).join(''):'<tr><td colspan="3" class="empty">No match. Try a shorter keyword.</td></tr>'}
+function renderM(){if(typeof FC==='undefined')return;document.getElementById('mobgrid').innerHTML=M.filter(function(m){return cur=='all'||m[1]==cur}).map(function(m){return '<div class="card"><h4>'+m[0]+' <span class="tag '+L[m[1]][1]+'">'+L[m[1]][0]+'</span></h4><p>'+m[2]+'</p></div>'}).join('')}
+var AD=[['Special',['Awarded all trophies|Earn all trophies (PlayStation platinum, automatic after the first 50)|','Music to my Ears|Play a music disc in a jukebox|','Change of Sheets|Dye your bed a different color|']],
+['Getting started',['Taking Inventory|Open your inventory|10','Getting Wood|Punch a tree and pick up a log|10','Benchmaking|Craft a crafting table from 4 planks|10','Time to Mine!|Craft a wooden pickaxe|10','Time to Strike!|Craft any sword|10','Monster Hunter|Kill one of 41 listed hostile mobs|15','Getting an Upgrade|Craft a stone pickaxe|15','MOAR Tools|Craft a pickaxe, shovel, axe and hoe from one material|15','Hot Topic|Craft a furnace from 8 cobblestone|15','Renewable Energy|Smelt a log using charcoal as fuel|10','Pork Chop|Cook and eat a porkchop|10']],
+['Exploring your world',['Adventuring Time|Visit 17 biomes (across any worlds)|40','Passing the Time|Play 100 in-game days (about 33 real hours)|20','On A Rail|Ride a minecart 500 blocks in a straight line from your start|40','Trampoline|Bounce 30 blocks up off a slime block|15','Caves and Cliffs|Fall from the build limit to the bottom and survive|30','Sound of Music|Play a music disc in a jukebox in the Meadow biome|10']],
+['Mining',['Acquire Hardware|Smelt an iron ingot|15','DIAMONDS!|Pick up a diamond|20','Diamonds to you!|Drop a diamond that another player or a zombie picks up|15','Chestful of Cobblestone|Open a chest holding 27 stacks of cobblestone|20','Super Fuel|Smelt an item using a lava bucket as fuel|20']],
+['Farming & Husbandry',['Time to Farm!|Craft any hoe|10','Repopulation|Breed two cows or two mooshrooms|15','Cow Tipper|Pick up leather|15','When Pigs Fly|Ride a saddled pig that takes fall damage from a drop above 5 blocks|40','Leader of the Pack|Tame five wolves (across any worlds)|20','Have a Shearful Day|Shear a sheep|15','Rainbow Collection|Pick up all 16 colors of wool|30','Artificial Selection|Breed a mule from a horse and a donkey|30','Bee our guest|Collect honey from a beehive with a campfire and bottle without angering bees|15','Total Beelocation|Move a bee nest with 3 bees inside using Silk Touch|30','Sticky Situation|Slide down a honey block to slow your fall|30','Saddle Up|Tame a horse|20','Whatever Floats Your Goat|Ride a boat with a goat in it|20']],
+['Culinary exploits',['Bake Bread|Craft bread|15','The Lie|Craft a cake|30','Delicious Fish|Cook a fish and pick it up|15','Local Brewery|Pick up a potion from a brewing stand|15','Iron Belly|Eat rotten flesh while at 0 hunger|20','Rabbit Season|Cook and eat rabbit meat|15','Time for Stew|Give a suspicious stew to another player|20']],
+['Building & Decorating',['Top of the World|Place scaffolding at the world height limit|20','Pot Planter|Craft and place a flower pot|15','It\u2019s a Sign!|Craft and place an oak sign|15','Wax on, Wax off|Wax and de-wax every oxidation stage of the 4 original copper blocks|30','Careful restoration|Craft a decorated pot from 4 pottery sherds|10']],
+['Village & Pillage',['The Haggler|Get or spend 30 emeralds trading with villagers|30','Body Guard|Build an iron golem|20','Tie Dye Outfit|Dye all 4 leather armor pieces in a cauldron|15','Zombie Doctor|Cure a zombie villager with a weakness splash potion and a golden apple|40','Where have you been?|Receive a morning gift from a tamed cat|20','Plethora of Cats|Tame twenty stray cats|20','Fruit on the Loom|Make a banner with the Thing pattern|20','Kill the Beast!|Defeat a Ravager|30','Buy Low, Sell High|Buy something for 1 emerald, or trade under Hero of the Village|50','Disenchanted|Use a grindstone to get XP from an enchanted item|20','We\u2019re being attacked!|Trigger a pillager raid|20','Sound the Alarm!|Ring a village bell after a villager is hurt|20','I\u2019ve got a bad feeling about this|Drink an Ominous Bottle|20','Master Trader|Earn 1,000 emeralds from villager trades|30','Star trader|Trade with a villager at Y=319|20','Treasure Hunter|Buy an explorer map and enter the structure it reveals|40']],
+['Feels like magic',['Enchanter|Craft an enchanting table|20','Librarian|Craft a bookshelf|20','Overpowered|Eat an enchanted golden apple|30','Stayin\u2019 Frosty|Swim in lava with Fire Resistance|20','Map Room|Fill a 3\u00d73 wall of item frames with explored maps|40','Taste of Your Own Medicine|Hit a witch with a poison splash potion|20','Beam Me Up|Teleport over 100 blocks with one ender pearl|20','Cheating Death|Survive fatal damage with a Totem of Undying|30','Let It Go!|Freeze water into frosted ice with Frost Walker boots in a deep ocean|20']],
+['Redstone',['Dispense With This|Craft a dispenser|20','Freight Station|Hopper an item from a chest minecart or chest boat into a chest|15','Smelt Everything!|Connect 3 chests to one furnace using 3 hoppers|15','Inception|Push a piston with a piston, then pull the first with the second|20','Crafters Crafting Crafters|Have a crafter craft a crafter and pick it up|10']],
+['Aquatic',['Dry Spell|Dry a sponge in a furnace|15','Free Diver|Stay underwater for 2 minutes|20','Atlantis?|Find an underwater ruin|20','Sail the 7 Seas|Visit all ocean biomes|40','Castaway|Eat only dried kelp for three in-game days|20','Ahoy!|Find a shipwreck|20','I am a Marine Biologist|Catch a fish in a bucket|20','One Pickle, Two Pickle, Sea Pickle, Four|Place four sea pickles in one block|20','Echolocation|Feed a dolphin a fish so it leads you to treasure|20','Me Gold!|Open a buried treasure chest|30','Sleep with the Fishes|Spend 20 minutes underwater without air|30','Alternative Fuel|Manually fuel a furnace with a dried kelp block|20','Do a Barrel Roll!|Launch yourself with Riptide|30','The Deep End|Defeat an Elder Guardian|30','Moskstraumen|Activate a conduit|50']],
+['Zoology',['Lion Hunter|Tame an ocelot|15','So I Got That Going for Me|Lead a caravan of at least 5 llamas|20','Zoologist|Breed two pandas with bamboo|40','Birthday Song|Have a tamed allay drop a cake at a note block|10','With Our Powers Combined!|Hold all 3 froglights at once|30','Planting the past|Plant torchflower seeds or a pitcher pod|10']],
+['Gear up',['Iron Man|Wear a full set of iron armor|15','Smithing with style|Use 8 specific smithing templates (Spire, Snout, Rib, Ward, Silence, Vex, Tide, Wayfinder)|30','Camouflage|Kill a mob while wearing that mob\u2019s head|30','Cover me in debris|Have a full set of Netherite armor|50']],
+['Combat',['Archer|Kill a Creeper with a bow|10','Bullseye|Hit the center of a target block|15','Sniper Duel|Kill a skeleton-type mob with an arrow from over 50 blocks|30','Overkill|Deal nine hearts of damage in one hit|30','Feeling Ill|Defeat an Evoker|30','The Healing Power of Friendship!|Win a fight alongside an axolotl|30','It Spreads|Kill a mob next to a sculk catalyst|10','Sneak 100|Sneak past a sculk sensor without triggering it|10','Revaulting|Open an Ominous Vault with an Ominous Trial Key|20','Who Needs Rockets?|Launch yourself 8 blocks up with a wind charge|10','Over-Overkill|Deal 50 hearts of damage in one Mace hit|20','Heart Transplanter|Place a Creaking Heart between two Pale Oak logs, correctly aligned|20']],
+['Nether',['Into The Nether|Enter a Nether portal|30','Return to Sender|Kill a Ghast with its own fireball|30','Feels Like Home|Ride a strider 50 blocks across an Overworld lava lake|20','Into Fire|Pick up a blaze rod|20','Oooh, shiny!|Distract an angry piglin by giving it gold|30','Hot tourist destination|Visit all Nether biomes|30','The Beaconator|Build and fully power a beacon|60','Stay Hydrated!|Place a dried ghast block in water|10','The Beginning?|Spawn the Wither|20','The Beginning.|Kill the Wither|40']],
+['The End',['The End?|Enter an End portal|20','The End|Kill the Ender Dragon|40','You Need a Mint|Collect dragon\u2019s breath in a glass bottle|30','The End... Again...|Respawn the Ender Dragon|30','Great View From Up Here|Rise 50 blocks from a shulker\u2019s levitation|20','Super Sonic|Fly through a 1\u00d71 gap with Elytra above 40 m/s|30','Organizational Wizard|Rename a dyed shulker box at an anvil|30']],
+['Other',['Mob Kabob|Hit five mobs in one spear charge attack|10','Uh-oh.|Feed a TNT block directly into a Sulfur Cube|10']]];
+function renderA(q){q=q.trim().toLowerCase();var h='';AD.forEach(function(c){var rows=c[1].filter(function(s){return (c[0]+' '+s).toLowerCase().includes(q)});if(!rows.length)return;h+='<h3>'+c[0]+'</h3><div class="scroll"><table><thead><tr><th>Achievement</th><th>What to do</th><th>Gamerscore</th></tr></thead><tbody>'+rows.map(function(s){var p=s.split('|');return '<tr><td><b>'+p[0]+'</b></td><td>'+p[1]+'</td><td>'+(p[2]||'\u2014')+'</td></tr>'}).join('')+'</tbody></table></div>'});document.getElementById('alist').innerHTML=h||'<p class="empty">No match. Try a shorter keyword.</p>'}
+document.getElementById('aq').addEventListener('input',function(e){renderA(e.target.value)});AD=[['Minecraft tab',['Stone Age|Have cobblestone, blackstone or cobbled deepslate|','Getting an Upgrade|Have a stone pickaxe|','Acquire Hardware|Have an iron ingot|','Suit Up|Have any piece of iron armor|','Hot Stuff|Have a lava bucket|','Isn’t It Iron Pick?|Have an iron pickaxe|','Not Today, Thank You|Block a projectile with a shield|','Ice Bucket Challenge|Have a block of obsidian|','Diamonds!|Have a diamond|','We Need to Go Deeper|Enter the Nether|','Cover Me with Diamonds|Have any piece of diamond armor|','Enchanter|Apply an enchantment at an enchanting table|','Zombie Doctor|Cure a zombie villager using Weakness and a golden apple|','Eye Spy|Enter a stronghold by following an Eye of Ender|','The End?|Enter the End|']],
+['Nether tab',['Nether|Enter the Nether|','Return to Sender|Kill a Ghast by deflecting its fireball back at it|50 XP','Those Were the Days|Enter a bastion remnant|','Hidden in the Depths|Have ancient debris|','Subspace Bubble|Use the Nether to travel 7,000 blocks in the Overworld (875 in the Nether)|100 XP','A Terrible Fortress|Enter a Nether fortress|','Who is Cutting Onions?|Have crying obsidian|','Oooh, Shiny!|Distract a piglin with gold while not wearing gold armor|','This Boat Has Legs|Ride a strider with a warped fungus on a stick|','Uneasy Alliance|Kill a Ghast while you are in the Overworld|100 XP','War Pigs|Open an untouched chest in a bastion remnant|','Cover Me in Debris|Have a full set of Netherite armor|100 XP','Spooky Scary Skeleton|Have a Wither Skeleton skull|','Into Fire|Have a blaze rod|','Not Quite “Nine” Lives|Charge a respawn anchor to the maximum|','Feels Like Home|Ride a strider 50 blocks across Overworld lava|','Hot Tourist Destinations|Visit all 5 Nether biomes|500 XP','Withering Heights|Summon the Wither|','Local Brewery|Take a potion from a brewing stand|','Bring Home the Beacon|Be near a beacon when it becomes active|','A Furious Cocktail|Have every potion effect on the list active at once|100 XP','Beaconator|Be near a beacon powered by a size-4 pyramid|','How Did We Get Here? (hidden)|Have every status effect on the list active at once|1000 XP']],
+['The End tab',['The End|Enter the End|','Free the End|Kill the Ender Dragon (the player who deals the final blow earns it)|','The Next Generation|Have a dragon egg|','Remote Getaway|Enter an End gateway|','The End... Again...|Respawn the Ender Dragon using end crystals|','You Need a Mint|Have a bottle of dragon’s breath|','The City at the End of the Game|Enter an End city|','Sky’s the Limit|Have elytra|','Great View From Up Here|Rise 50 blocks with the Levitation effect|50 XP']],
+['Adventure tab',['Adventure|Kill any mob, or be killed by a living entity|','Heart Transplanter|Place a Creaking Heart between two Pale Oak logs, correctly aligned|','Voluntary Exile (hidden)|Kill a raid captain wearing an ominous banner|','Country Lode, Take Me Home|Use a compass on a lodestone|','Is It a Bird?|Look at a parrot through a spyglass|','Monster Hunter|Kill any hostile monster on the list|','The Power of Books|Read a chiseled bookshelf with a comparator|','What a Deal!|Take an item from a villager or wandering trader trade|','Crafting a New Look|Craft trimmed armor at a smithing table|','Sticky Situation|Land on the side of a honey block while falling|','Ol’ Betsy|Shoot a crossbow|','Surge Protector|Be near lightning that starts no fire while a villager is nearby and unharmed|','Caves & Cliffs|Fall from the build limit to the bottom and survive|','Respecting the Remnants|Brush suspicious sand or gravel and get a pottery sherd|','Sneak 100|Sneak near a sculk sensor or warden without being detected|','Sweet Dreams|Lie down in a bed|','Hero of the Village (hidden)|Help win a village raid|100 XP','Is It a Balloon?|Look at a Ghast through a spyglass|','A Throwaway Joke|Hit a mob with a thrown trident|','It Spreads|Kill a mob near a sculk catalyst|','Take Aim|Shoot a mob with an arrow from a bow or crossbow|','Monsters Hunted|Kill every hostile monster on the list|100 XP','What Goes Around Comes Around|Kill a Frostbite with an ice ball|','Postmortal|Use a Totem of Undying to cheat death|','Mob Kabob|Hit five mobs in one spear charge attack|','Hired Help|Summon an iron golem|','Star Trader|Trade with a villager above Y=318|','Smithing with Style|Use 8 smithing templates: Spire, Snout, Rib, Ward, Silence, Vex, Tide, Wayfinder|150 XP','Two Birds, One Arrow|Kill two phantoms with one piercing crossbow arrow|65 XP','Who’s the Pillager Now?|Kill a pillager with a crossbow shot|','Arbalistic (hidden)|Kill five different mobs with one crossbow shot|85 XP','Careful Restoration|Craft a decorated pot using only sherds|','Adventuring Time|Visit every Overworld biome on the list (56)|500 XP','Sound of Music|Play a music disc in a jukebox in a meadow|','Light as a Rabbit|Walk on powder snow wearing leather boots|','Is It a Plane?|Look at the Ender Dragon through a spyglass|','Very Very Frightening|Strike a villager with trident lightning (Channeling)|','Sniper Duel|Kill a skeleton from 50+ blocks away with a projectile|50 XP','Bullseye|Hit a target block’s center from 30+ blocks away|50 XP','Isn’t It Scute?|Brush an armadillo to get scutes|','Minecraft: Trial(s) Edition|Enter a trial chamber|','Crafters Crafting Crafters|Be near a crafter when it crafts a crafter|','Lighten Up|Scrape a lit, oxidized copper bulb with an axe|','Who Needs Rockets?|Launch yourself 8 blocks up with a wind charge|','Under Lock and Key|Unlock a vault with a trial key|','Revaulting|Unlock an ominous vault with an ominous trial key|','Blowback|Kill a breeze with a deflected wind charge|40 XP','Over-Overkill|Deal 50 hearts of damage in one Mace hit|50 XP']],
+['Husbandry tab',['Husbandry|Consume anything edible except cake|','Stay Hydrated!|Place a dried ghast block in water|','Bee Our Guest|Collect honey with a glass bottle without angering bees|','The Parrots and the Bats|Breed any pair of the listed animals|','You’ve Got a Friend in Me (hidden)|Have an allay deliver items back to you|','Whatever Floats Your Goat!|Ride in a boat with a goat|','Best Friends Forever|Tame any tameable animal|','Glow and Behold!|Make a sign’s text glow|','Fishy Business|Catch a fish|','Total Beelocation|Break a bee nest holding 3 bees with Silk Touch|','Bukkit Bukkit|Catch a tadpole in a bucket|','Uh-Oh|Have a Sulfur Cube absorb a TNT block|','Smells Interesting (hidden)|Have a sniffer egg|','A Seedy Place|Plant a seed (wheat, beetroot, melon, pumpkin, Nether wart, torchflower or pitcher)|','Wax On|Wax a copper block with honeycomb|','Two by Two|Breed a pair of every listed animal (26)|100 XP','Birthday Song (hidden)|Have an allay drop a cake on a note block|','A Complete Catalogue|Tame all 11 cat variants|50 XP','Tactical Fishing|Catch a fish in a bucket, no rod needed|','When the Squad Hops into Town|Put each frog variant on a lead|','Little Sniffs (hidden)|Feed a snifflet torchflower seeds|','A Balanced Diet|Eat each of the 40 listed foods|100 XP','Serious Dedication|Have a netherite hoe|100 XP','Wax Off|Scrape wax off a copper block with an axe|','The Cutest Predator|Catch an axolotl in a bucket|','With Our Powers Combined!|Hold all three froglights at once|','Planting the Past (hidden)|Plant torchflower seeds or a pitcher pod|','The Healing Power of Friendship!|Win a fight alongside an axolotl|','Good as New|Fully repair equipped wolf armor with armadillo scutes|','The Whole Pack|Tame each of the 9 wolf variants|50 XP','Shear Brilliance|Take wolf armor off a wolf with shears|']]];
+function renderA(q){q=q.trim().toLowerCase();var h='';AD.forEach(function(c){var rows=c[1].filter(function(s){return (c[0]+' '+s).toLowerCase().includes(q)});if(!rows.length)return;h+='<h3>'+c[0]+'</h3><div class="scroll"><table><thead><tr><th>Advancement</th><th>How to get it</th><th>XP reward</th></tr></thead><tbody>'+rows.map(function(s){var p=s.split('|');return '<tr><td><b>'+p[0]+'</b></td><td>'+p[1]+'</td><td>'+(p[2]||'\u2014')+'</td></tr>'}).join('')+'</tbody></table></div>'});document.getElementById('alist').innerHTML=h||'<p class="empty">No match. Try a shorter keyword.</p>'}
+renderA('');renderR('');renderM();
+</script>
+</body>
+</html>
